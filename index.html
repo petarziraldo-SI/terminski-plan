@@ -5,159 +5,233 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Terminski Plan Investicij 2026</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
-  :root{--bg:#0f1117;--surface:#1a1d27;--surface2:#22263a;--border:rgba(255,255,255,0.07);--accent:#4f8ef7;--accent2:#7b5ea7;--text:#e8eaf0;--text-muted:#8892aa;--yellow:#f5c842;--red:#e05c7a;--green:#3ecf8e}
-  body.light{--bg:#f0f2f8;--surface:#ffffff;--surface2:#e8ecf5;--border:rgba(0,0,0,0.09);--accent:#2563eb;--accent2:#7c3aed;--text:#1a1d2e;--text-muted:#5a6480;--yellow:#b45309;--red:#be123c;--green:#15803d}
-  body.light .header{background:linear-gradient(135deg,#ffffff 0%,#e8ecf5 100%)}
-  body.light .manager-header{background:linear-gradient(90deg,#e8ecf5 0%,#f0f2f8 100%)}
-  body.light .manager-header:hover{background:linear-gradient(90deg,#dde3f0 0%,#e8ecf5 100%)}
-  body.light .manager-avatar{background:linear-gradient(135deg,#2563eb 0%,#7c3aed 100%)}
-  body.light .project-detail{background:rgba(0,0,0,0.03)}
-  body.light .mc{background:rgba(0,0,0,0.06)}
-  body.light .mc.P{background:#f59e0b;box-shadow:0 0 4px rgba(245,158,11,.3)}
-  body.light .mc.J{background:#f43f5e;box-shadow:0 0 4px rgba(244,63,94,.3)}
-  body.light .mc.G{background:#22c55e;box-shadow:0 0 4px rgba(34,197,94,.3)}
-  body.light .fm-bar{background:rgba(0,0,0,0.06)}
-  body.light .fm-bar.P{background:#f59e0b}
-  body.light .fm-bar.J{background:#f43f5e}
-  body.light .fm-bar.G{background:#22c55e}
-  body.light .col-header{background:#e8ecf5}
-  body.light .sched-div{background:rgba(0,0,0,0.15)}
-  body.light .btn-koncana.inactive{background:rgba(21,128,61,0.08);border-color:rgba(21,128,61,0.3)}
-  body.light .btn-koncana.active{background:rgba(90,100,128,0.1);border-color:rgba(90,100,128,0.3)}
-  body.light input[type=search]{background:#ffffff}
-  body.light select{background:#ffffff}
-  body.light .cache-note{background:rgba(180,83,9,0.08);border-color:rgba(180,83,9,0.2)}
-  body.light .stale-banner{background:rgba(180,83,9,0.08);border-color:rgba(180,83,9,0.2);color:#92400e}
-  .theme-toggle{background:transparent;border:1px solid var(--border);color:var(--text-muted);padding:5px 10px;border-radius:6px;font-family:inherit;font-size:12px;cursor:pointer;display:flex;align-items:center;gap:5px;transition:all .2s;white-space:nowrap}
-  .theme-toggle:hover{border-color:var(--accent);color:var(--accent)}
-  *{margin:0;padding:0;box-sizing:border-box}
-  body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:14px}
-  .loading-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px}
-  .spinner{width:40px;height:40px;border:3px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite}
-  @keyframes spin{to{transform:rotate(360deg)}}
-  .loading-text{color:var(--text-muted);font-size:14px}
-  .app-screen{display:none}
-  .header{background:linear-gradient(135deg,#1a1d27 0%,#13172a 100%);border-bottom:1px solid var(--border);padding:20px 24px 16px;position:sticky;top:0;z-index:100}
-  .header-top{display:flex;align-items:center;gap:16px;margin-bottom:14px;flex-wrap:wrap}
-  .logo{font-family:'Space Mono',monospace;font-size:11px;color:var(--accent);letter-spacing:.15em;text-transform:uppercase;background:rgba(79,142,247,0.1);padding:4px 10px;border-radius:4px;border:1px solid rgba(79,142,247,0.2);flex-shrink:0}
-  h1{font-size:18px;font-weight:600;flex:1}
-  .stats{display:flex;gap:14px;font-size:12px;color:var(--text-muted);flex-wrap:wrap;align-items:center}
-  .stat-item span{color:var(--text);font-weight:600}
-  .last-upd{font-size:11px;color:var(--text-muted);font-family:'Space Mono',monospace}
-  .btn-icon{background:transparent;border:1px solid var(--border);color:var(--text-muted);padding:5px 12px;border-radius:6px;font-family:inherit;font-size:12px;cursor:pointer;display:flex;align-items:center;gap:6px;transition:all .2s;white-space:nowrap}
-  .btn-icon:hover{border-color:var(--accent);color:var(--accent)}
-  .btn-icon.spinning svg{animation:spin .8s linear infinite}
-  .controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-  .search-wrap{position:relative;flex:1;min-width:180px;max-width:360px}
-  .search-wrap svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);opacity:.4;pointer-events:none}
-  input[type=search]{width:100%;background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:8px 12px 8px 34px;border-radius:8px;font-family:inherit;font-size:13px;outline:none;transition:border-color .2s}
-  input[type=search]:focus{border-color:var(--accent)}
-  input[type=search]::placeholder{color:var(--text-muted)}
-  select{background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:8px 12px;border-radius:8px;font-family:inherit;font-size:13px;outline:none;cursor:pointer}
-  .btn-expand{background:rgba(79,142,247,0.1);border:1px solid rgba(79,142,247,0.25);color:var(--accent);padding:8px 14px;border-radius:8px;font-family:inherit;font-size:12px;cursor:pointer;white-space:nowrap}
-  .btn-expand:hover{background:rgba(79,142,247,0.2)}
-  .legend{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
-  .legend-item{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text-muted)}
-  .ldot{width:12px;height:12px;border-radius:3px}
-  .ly{background:var(--yellow)}.lr{background:var(--red)}.lg{background:var(--green)}
-  .main{padding:20px 16px;max-width:1400px;margin:0 auto}
-  .manager-group{margin-bottom:12px;border-radius:12px;overflow:hidden;border:1px solid var(--border);animation:fadeIn .3s ease both}
-  @keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
-  .manager-header{background:linear-gradient(90deg,#1e2238 0%,#1a1d2e 100%);padding:12px 16px;display:flex;align-items:center;gap:12px;cursor:pointer;user-select:none;border-bottom:1px solid var(--border)}
-  .manager-header:hover{background:linear-gradient(90deg,#252845 0%,#202338 100%)}
-  .manager-avatar{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,var(--accent) 0%,var(--accent2) 100%);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;flex-shrink:0}
-  .manager-name{font-weight:600;font-size:14px;flex:1}
-  .manager-count{font-size:11px;color:var(--text-muted);background:var(--surface2);padding:3px 8px;border-radius:20px}
-  .manager-toggle{color:var(--text-muted);transition:transform .25s;flex-shrink:0}
-  .manager-group.expanded .manager-toggle{transform:rotate(180deg)}
-  .manager-body{display:none}
-  .manager-group.expanded .manager-body{display:block}
-  .col-header{display:grid;grid-template-columns:1fr 95px 95px 1fr;background:var(--surface);border-bottom:1px solid var(--border);padding:6px 12px;font-size:10px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:.08em}
-  /* PROJECT ROW */
-  .project-row{border-bottom:1px solid rgba(255,255,255,0.04);transition:background .15s}
-  .project-row:last-child{border-bottom:none}
-  .project-row:hover{background:rgba(255,255,255,0.02)}
-  /* COMPLETED */
-  .project-row.completed .project-summary{opacity:.45}
-  .project-row.completed .project-name{text-decoration:line-through;color:var(--text-muted)}
-  .project-row.completed .mc.P,.project-row.completed .mc.J,.project-row.completed .mc.G{filter:grayscale(1);opacity:.4}
-  .project-summary{display:grid;grid-template-columns:1fr 95px 95px 1fr;padding:10px 12px;cursor:pointer;align-items:center}
-  .project-name-cell{display:flex;align-items:center;gap:8px;min-width:0}
-  .expand-icon{color:var(--text-muted);flex-shrink:0;width:16px;height:16px;transition:transform .2s}
-  .project-row.open .expand-icon{transform:rotate(90deg)}
-  .project-name{font-size:13px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .badges{display:flex;gap:3px;flex-shrink:0}
-  .badge{font-size:9px;font-weight:700;padding:2px 5px;border-radius:3px;text-transform:uppercase}
-  .b-diip{background:rgba(79,142,247,0.2);color:var(--accent)}
-  .b-rvk{background:rgba(123,94,167,0.2);color:#a78bfa}
-  .b-tel{background:rgba(245,200,66,0.2);color:var(--yellow)}
-  .b-ele{background:rgba(62,207,142,0.2);color:var(--green)}
-  .b-done{background:rgba(136,146,170,0.2);color:var(--text-muted)}
-  .money{font-family:'Space Mono',monospace;font-size:11px;color:var(--text-muted);text-align:right;padding-right:14px}
-  .money.val{color:var(--text)}
-  /* SCHEDULE */
-  .sched-wrap{display:flex;align-items:center;gap:1px;overflow:hidden}
-  .sched-yr{display:flex;flex-direction:column;gap:2px;flex:1}
-  .sched-yr-lbl{font-size:8px;color:var(--text-muted);text-align:center;font-family:'Space Mono',monospace}
-  .sched-months{display:flex;gap:1px}
-  .mc{flex:1;height:14px;border-radius:2px;background:rgba(255,255,255,0.05);min-width:6px;transition:transform .1s}
-  .mc:hover{transform:scaleY(1.3)}
-  .mc.P{background:var(--yellow);box-shadow:0 0 4px rgba(245,200,66,.3)}
-  .mc.J{background:var(--red);box-shadow:0 0 4px rgba(224,92,122,.3)}
-  .mc.G{background:var(--green);box-shadow:0 0 4px rgba(62,207,142,.3)}
-  .sched-div{width:1px;height:28px;background:rgba(255,255,255,0.12);flex-shrink:0;margin:0 4px}
-  /* DETAIL */
-  .project-detail{display:none;padding:0 12px 16px 36px;background:rgba(0,0,0,0.15);border-top:1px solid rgba(255,255,255,0.04)}
-  .project-row.open .project-detail{display:block}
-  .dsec{padding-top:14px}
-  .dsec+.dsec{margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.05)}
-  .dsec-title{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--text-muted);margin-bottom:10px}
-  .dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin-bottom:10px}
-  .dfield{display:flex;flex-direction:column;gap:3px}
-  .dlabel{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted)}
-  .dval{font-size:13px;color:var(--text);word-break:break-word}
-  .dval.empty{color:var(--text-muted);font-style:italic}
-  .dval.mval{font-family:'Space Mono',monospace}
-  .checkbox-row{display:flex;gap:12px;flex-wrap:wrap;padding-top:10px;border-top:1px solid rgba(255,255,255,0.05)}
-  .chk{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-muted)}
-  .on{color:var(--green)}.off{color:rgba(255,255,255,.15)}
-  .dsec-jn .dsec-title{color:#5dade2}
-  .jn-da{color:var(--green);font-weight:600}
-  .jn-ne{color:var(--red);font-weight:600}
-  /* KONČANA BUTTON */
-  .btn-koncana{display:flex;align-items:center;gap:7px;padding:8px 16px;border-radius:8px;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;transition:all .2s;border:1px solid;margin-top:12px}
-  .btn-koncana.active{background:rgba(136,146,170,0.15);border-color:rgba(136,146,170,0.3);color:var(--text-muted)}
-  .btn-koncana.inactive{background:rgba(62,207,142,0.1);border-color:rgba(62,207,142,0.3);color:var(--green)}
-  .btn-koncana:hover{opacity:.8}
-  /* FULL SCHEDULE */
-  .fsched{margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.05)}
-  .fsched-title{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--text-muted);margin-bottom:8px}
-  .fsched-row{display:flex;align-items:center;gap:6px;margin-bottom:4px}
-  .fsched-yr{font-family:'Space Mono',monospace;font-size:10px;color:var(--text-muted);width:30px;flex-shrink:0}
-  .fsched-months{display:flex;gap:2px;flex:1}
-  .fm{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:18px}
-  .fm-bar{width:100%;height:18px;border-radius:3px;background:rgba(255,255,255,.06)}
-  .fm-bar.P{background:var(--yellow)}.fm-bar.J{background:var(--red)}.fm-bar.G{background:var(--green)}
-  .fm-lbl{font-size:9px;color:var(--text-muted);font-family:'Space Mono',monospace}
-  .cache-note{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--text-muted);background:rgba(245,200,66,0.1);border:1px solid rgba(245,200,66,0.2);padding:4px 8px;border-radius:5px;white-space:nowrap}
-  .stale-banner{background:rgba(245,200,66,0.1);border:1px solid rgba(245,200,66,0.25);color:#c9a84c;padding:8px 16px;font-size:12px;display:flex;align-items:center;gap:8px;justify-content:center}
-  .no-results{text-align:center;padding:60px 20px;color:var(--text-muted)}
-  .no-results-icon{font-size:40px;margin-bottom:12px}
-  mark{background:rgba(79,142,247,.3);color:var(--text);border-radius:2px;padding:0 1px}
-  @media(max-width:640px){
-    .main{padding:12px 8px}.header{padding:14px 12px 12px}h1{font-size:15px}
-    .col-header,.project-summary{grid-template-columns:1fr 70px}
-    .col-header>*:nth-child(n+3),.project-summary>*:nth-child(n+3){display:none}
-    select{display:none}
-  }
+:root{--bg:#0f1117;--surface:#1a1d27;--surface2:#22263a;--border:rgba(255,255,255,0.07);--accent:#4f8ef7;--accent2:#7b5ea7;--text:#e8eaf0;--text-muted:#8892aa;--yellow:#f5c842;--red:#e05c7a;--green:#3ecf8e;--radius:10px}
+body.light{--bg:#f0f2f8;--surface:#ffffff;--surface2:#e8ecf5;--border:rgba(0,0,0,0.09);--accent:#2563eb;--accent2:#7c3aed;--text:#1a1d2e;--text-muted:#5a6480;--yellow:#b45309;--red:#be123c;--green:#15803d}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:14px;transition:background .2s,color .2s}
+
+/* ── LOADING ── */
+.loading-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px}
+.spinner{width:40px;height:40px;border:3px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-text{color:var(--text-muted);font-size:14px}
+
+/* ── LOGIN ── */
+.login-screen{min-height:100vh;display:none;align-items:center;justify-content:center;padding:24px}
+.login-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:40px;max-width:440px;width:100%;text-align:center}
+.login-logo{font-family:'Space Mono',monospace;font-size:11px;color:var(--accent);letter-spacing:.15em;background:rgba(79,142,247,0.1);padding:4px 12px;border-radius:4px;border:1px solid rgba(79,142,247,0.2);display:inline-block;margin-bottom:24px}
+.login-title{font-size:22px;font-weight:600;margin-bottom:8px}
+.login-sub{color:var(--text-muted);font-size:14px;margin-bottom:32px;line-height:1.6}
+.login-info{background:var(--surface2);border-radius:8px;padding:12px 16px;font-size:12px;color:var(--text-muted);margin-top:20px;line-height:1.6}
+.login-info strong{color:var(--text)}
+#google-signin-btn{display:flex;justify-content:center}
+
+/* ── APP ── */
+.app-screen{display:none}
+.header{background:linear-gradient(135deg,#1a1d27 0%,#13172a 100%);border-bottom:1px solid var(--border);padding:16px 24px;position:sticky;top:0;z-index:100}
+body.light .header{background:linear-gradient(135deg,#ffffff 0%,#e8ecf5 100%)}
+.header-top{display:flex;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.logo{font-family:'Space Mono',monospace;font-size:11px;color:var(--accent);letter-spacing:.15em;text-transform:uppercase;background:rgba(79,142,247,0.1);padding:4px 10px;border-radius:4px;border:1px solid rgba(79,142,247,0.2);flex-shrink:0}
+h1{font-size:17px;font-weight:600;flex:1}
+.user-badge{display:flex;align-items:center;gap:8px;background:var(--surface2);border:1px solid var(--border);padding:5px 10px;border-radius:20px;font-size:12px;cursor:pointer;transition:all .2s;flex-shrink:0}
+.user-badge:hover{border-color:var(--red);color:var(--red)}
+.user-avatar{width:22px;height:22px;border-radius:50%;object-fit:cover}
+.user-avatar-placeholder{width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff;flex-shrink:0}
+.stats{display:flex;gap:12px;font-size:12px;color:var(--text-muted);flex-wrap:wrap;align-items:center}
+.stat-item span{color:var(--text);font-weight:600}
+.last-upd{font-size:11px;color:var(--text-muted);font-family:'Space Mono',monospace}
+.btn-icon{background:transparent;border:1px solid var(--border);color:var(--text-muted);padding:5px 12px;border-radius:6px;font-family:inherit;font-size:12px;cursor:pointer;display:flex;align-items:center;gap:6px;transition:all .2s;white-space:nowrap}
+.btn-icon:hover{border-color:var(--accent);color:var(--accent)}
+.btn-icon.spinning svg{animation:spin .8s linear infinite}
+.theme-toggle{background:transparent;border:1px solid var(--border);color:var(--text-muted);padding:5px 10px;border-radius:6px;font-family:inherit;font-size:12px;cursor:pointer;display:flex;align-items:center;gap:5px;transition:all .2s}
+.theme-toggle:hover{border-color:var(--accent);color:var(--accent)}
+.controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.search-wrap{position:relative;flex:1;min-width:180px;max-width:340px}
+.search-wrap svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);opacity:.4;pointer-events:none}
+input[type=search]{width:100%;background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:8px 12px 8px 34px;border-radius:8px;font-family:inherit;font-size:13px;outline:none;transition:border-color .2s}
+input[type=search]:focus{border-color:var(--accent)}
+input[type=search]::placeholder{color:var(--text-muted)}
+select{background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:8px 12px;border-radius:8px;font-family:inherit;font-size:13px;outline:none;cursor:pointer}
+.btn-expand{background:rgba(79,142,247,0.1);border:1px solid rgba(79,142,247,0.25);color:var(--accent);padding:8px 14px;border-radius:8px;font-family:inherit;font-size:12px;cursor:pointer;white-space:nowrap}
+.btn-expand:hover{background:rgba(79,142,247,0.2)}
+.legend{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.legend-item{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--text-muted)}
+.ldot{width:12px;height:12px;border-radius:3px}
+.ly{background:var(--yellow)}.lr{background:var(--red)}.lg{background:var(--green)}
+
+/* ── EDIT MODE BANNER ── */
+.edit-banner{background:linear-gradient(90deg,rgba(79,142,247,0.15),rgba(123,94,167,0.15));border-bottom:1px solid rgba(79,142,247,0.3);padding:8px 24px;font-size:12px;color:var(--accent);display:none;align-items:center;gap:10px}
+.edit-banner.active{display:flex}
+.edit-banner strong{font-weight:600}
+
+.main{padding:20px 16px;max-width:1400px;margin:0 auto}
+.stale-banner{background:rgba(245,200,66,0.1);border:1px solid rgba(245,200,66,0.25);color:#c9a84c;padding:8px 16px;font-size:12px;display:flex;align-items:center;gap:8px;justify-content:center;margin-bottom:12px;border-radius:8px}
+body.light .stale-banner{background:rgba(180,83,9,0.08);border-color:rgba(180,83,9,0.2);color:#92400e}
+
+/* ── MANAGER GROUP ── */
+.manager-group{margin-bottom:12px;border-radius:12px;overflow:hidden;border:1px solid var(--border);animation:fadeIn .3s ease both}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.manager-header{background:linear-gradient(90deg,#1e2238 0%,#1a1d2e 100%);padding:12px 16px;display:flex;align-items:center;gap:12px;cursor:pointer;user-select:none;border-bottom:1px solid var(--border)}
+body.light .manager-header{background:linear-gradient(90deg,#e8ecf5 0%,#f0f2f8 100%)}
+.manager-header:hover{background:linear-gradient(90deg,#252845 0%,#202338 100%)}
+body.light .manager-header:hover{background:linear-gradient(90deg,#dde3f0 0%,#e8ecf5 100%)}
+.manager-avatar{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,var(--accent) 0%,var(--accent2) 100%);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;flex-shrink:0}
+.manager-name{font-weight:600;font-size:14px;flex:1}
+.manager-count{font-size:11px;color:var(--text-muted);background:var(--surface2);padding:3px 8px;border-radius:20px}
+.manager-toggle{color:var(--text-muted);transition:transform .25s;flex-shrink:0}
+.manager-group.expanded .manager-toggle{transform:rotate(180deg)}
+.manager-body{display:none}
+.manager-group.expanded .manager-body{display:block}
+.col-header{display:grid;grid-template-columns:1fr 95px 95px 1fr;background:var(--surface);border-bottom:1px solid var(--border);padding:6px 12px;font-size:10px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:.08em}
+
+/* ── PROJECT ROW ── */
+.project-row{border-bottom:1px solid rgba(255,255,255,0.04);transition:background .15s}
+.project-row:last-child{border-bottom:none}
+.project-row:hover{background:rgba(255,255,255,0.02)}
+body.light .project-row{border-bottom-color:rgba(0,0,0,0.05)}
+body.light .project-row:hover{background:rgba(0,0,0,0.02)}
+.project-row.completed .project-summary{opacity:.45}
+.project-row.completed .project-name{text-decoration:line-through;color:var(--text-muted)}
+.project-summary{display:grid;grid-template-columns:1fr 95px 95px 1fr;padding:10px 12px;cursor:pointer;align-items:center}
+.project-name-cell{display:flex;align-items:center;gap:8px;min-width:0}
+.expand-icon{color:var(--text-muted);flex-shrink:0;width:16px;height:16px;transition:transform .2s}
+.project-row.open .expand-icon{transform:rotate(90deg)}
+.project-name{font-size:13px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.badges{display:flex;gap:3px;flex-shrink:0}
+.badge{font-size:9px;font-weight:700;padding:2px 5px;border-radius:3px;text-transform:uppercase}
+.b-diip{background:rgba(79,142,247,0.2);color:var(--accent)}
+.b-rvk{background:rgba(123,94,167,0.2);color:#a78bfa}
+.b-tel{background:rgba(245,200,66,0.2);color:var(--yellow)}
+.b-ele{background:rgba(62,207,142,0.2);color:var(--green)}
+.b-done{background:rgba(136,146,170,0.2);color:var(--text-muted)}
+.money{font-family:'Space Mono',monospace;font-size:11px;color:var(--text-muted);text-align:right;padding-right:14px}
+.money.val{color:var(--text)}
+
+/* ── SCHEDULE BAR ── */
+.sched-wrap{display:flex;align-items:center;gap:1px;overflow:hidden}
+.sched-yr{display:flex;flex-direction:column;gap:2px;flex:1}
+.sched-yr-lbl{font-size:8px;color:var(--text-muted);text-align:center;font-family:'Space Mono',monospace}
+.sched-months{display:flex;gap:1px}
+.mc{flex:1;height:14px;border-radius:2px;background:rgba(255,255,255,0.05);min-width:6px}
+.mc.P{background:var(--yellow);box-shadow:0 0 4px rgba(245,200,66,.3)}
+.mc.J{background:var(--red);box-shadow:0 0 4px rgba(224,92,122,.3)}
+.mc.G{background:var(--green);box-shadow:0 0 4px rgba(62,207,142,.3)}
+body.light .mc{background:rgba(0,0,0,0.06)}
+.sched-div{width:1px;height:28px;background:rgba(255,255,255,0.12);flex-shrink:0;margin:0 4px}
+body.light .sched-div{background:rgba(0,0,0,0.15)}
+
+/* ── DETAIL PANEL ── */
+.project-detail{display:none;padding:0 12px 16px 36px;background:rgba(0,0,0,0.15);border-top:1px solid rgba(255,255,255,0.04)}
+body.light .project-detail{background:rgba(0,0,0,0.02);border-top-color:rgba(0,0,0,0.06)}
+.project-row.open .project-detail{display:block}
+.dsec{padding-top:14px}
+.dsec+.dsec{margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.05)}
+body.light .dsec+.dsec{border-top-color:rgba(0,0,0,0.07)}
+.dsec-title{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--text-muted);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.dsec-jn .dsec-title{color:#5dade2}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin-bottom:10px}
+.dfield{display:flex;flex-direction:column;gap:4px}
+.dlabel{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted)}
+
+/* ── VIEW / EDIT FIELD ── */
+.dval{font-size:13px;color:var(--text);word-break:break-word;min-height:28px;display:flex;align-items:center}
+.dval.empty{color:var(--text-muted);font-style:italic}
+.dval.mval{font-family:'Space Mono',monospace}
+.dval.jn-da{color:var(--green);font-weight:600}
+.dval.jn-ne{color:var(--red);font-weight:600}
+.edit-input{width:100%;background:var(--surface2);border:1px solid var(--accent);color:var(--text);padding:5px 8px;border-radius:6px;font-family:inherit;font-size:13px;outline:none;transition:border-color .2s}
+.edit-input:focus{border-color:var(--accent);box-shadow:0 0 0 2px rgba(79,142,247,0.15)}
+.edit-select{width:100%;background:var(--surface2);border:1px solid var(--accent);color:var(--text);padding:5px 8px;border-radius:6px;font-family:inherit;font-size:13px;outline:none;cursor:pointer}
+.saving-indicator{font-size:10px;color:var(--accent);display:none;align-items:center;gap:4px}
+.saving-indicator.active{display:flex}
+.save-ok{color:var(--green);font-size:10px;display:none}
+.save-ok.show{display:inline}
+
+/* ── TERMINSKI PLAN EDITOR ── */
+.fsched{margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.05)}
+body.light .fsched{border-top-color:rgba(0,0,0,0.07)}
+.fsched-title{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--text-muted);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.fsched-row{display:flex;align-items:center;gap:6px;margin-bottom:4px}
+.fsched-yr{font-family:'Space Mono',monospace;font-size:10px;color:var(--text-muted);width:30px;flex-shrink:0}
+.fsched-months{display:flex;gap:2px;flex:1}
+.fm{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:20px}
+.fm-bar{width:100%;height:22px;border-radius:3px;background:rgba(255,255,255,.06);cursor:pointer;transition:all .15s;position:relative;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700}
+body.light .fm-bar{background:rgba(0,0,0,.06)}
+.fm-bar:hover{transform:scaleY(1.1);filter:brightness(1.15)}
+.fm-bar.P{background:var(--yellow);color:rgba(0,0,0,0.6)}
+.fm-bar.J{background:var(--red);color:rgba(255,255,255,0.9)}
+.fm-bar.G{background:var(--green);color:rgba(0,0,0,0.6)}
+.fm-bar.editable{cursor:pointer;border:1px dashed transparent}
+.fm-bar.editable:hover{border-color:rgba(255,255,255,0.4)}
+body.light .fm-bar.editable:hover{border-color:rgba(0,0,0,0.3)}
+.fm-lbl{font-size:8px;color:var(--text-muted);font-family:'Space Mono',monospace}
+.sched-legend{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}
+.sched-legend-item{display:flex;align-items:center;gap:4px;font-size:10px;color:var(--text-muted);cursor:pointer;padding:2px 6px;border-radius:4px;border:1px solid transparent;transition:all .15s}
+.sched-legend-item:hover{border-color:var(--border)}
+.sched-legend-item.active{border-color:var(--accent);color:var(--accent)}
+.sched-legend-dot{width:10px;height:10px;border-radius:2px}
+
+/* ── CHECKBOX ROW ── */
+.checkbox-row{display:flex;gap:12px;flex-wrap:wrap;padding-top:10px;border-top:1px solid rgba(255,255,255,0.05)}
+body.light .checkbox-row{border-top-color:rgba(0,0,0,0.07)}
+.chk{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-muted);cursor:pointer;padding:4px 8px;border-radius:6px;border:1px solid transparent;transition:all .15s;user-select:none}
+.chk:hover{border-color:var(--border)}
+.chk.editable:hover{border-color:var(--accent)}
+.on{color:var(--green)}.off{color:rgba(255,255,255,.15)}
+body.light .off{color:rgba(0,0,0,.15)}
+
+/* ── EDIT CONTROLS ── */
+.detail-actions{display:flex;gap:8px;align-items:center;padding-top:12px;border-top:1px solid rgba(255,255,255,0.05);flex-wrap:wrap}
+body.light .detail-actions{border-top-color:rgba(0,0,0,0.07)}
+.btn-edit{background:rgba(79,142,247,0.1);border:1px solid rgba(79,142,247,0.3);color:var(--accent);padding:7px 16px;border-radius:7px;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:6px}
+.btn-edit:hover{background:rgba(79,142,247,0.2)}
+.btn-save{background:var(--accent);border:none;color:#fff;padding:7px 16px;border-radius:7px;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:6px}
+.btn-save:hover{opacity:.9}
+.btn-save:disabled{opacity:.5;cursor:not-allowed}
+.btn-cancel{background:transparent;border:1px solid var(--border);color:var(--text-muted);padding:7px 14px;border-radius:7px;font-family:inherit;font-size:12px;cursor:pointer;transition:all .2s}
+.btn-cancel:hover{border-color:var(--text-muted);color:var(--text)}
+.btn-koncana{display:flex;align-items:center;gap:7px;padding:7px 14px;border-radius:7px;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;transition:all .2s;border:1px solid;margin-left:auto}
+.btn-koncana.inactive{background:rgba(62,207,142,0.1);border-color:rgba(62,207,142,0.3);color:var(--green)}
+.btn-koncana.active{background:rgba(136,146,170,0.15);border-color:rgba(136,146,170,0.3);color:var(--text-muted)}
+.save-status{font-size:11px;display:flex;align-items:center;gap:5px}
+.save-status.saving{color:var(--accent)}
+.save-status.saved{color:var(--green)}
+.save-status.error{color:var(--red)}
+
+.no-results{text-align:center;padding:60px 20px;color:var(--text-muted)}
+mark{background:rgba(79,142,247,.3);color:var(--text);border-radius:2px;padding:0 1px}
+
+/* ── NO EDIT PERMISSION ── */
+.no-edit-note{font-size:11px;color:var(--text-muted);font-style:italic;padding:4px 0}
+
+@media(max-width:640px){
+  .main{padding:12px 8px}.header{padding:12px 10px}h1{font-size:14px}
+  .col-header,.project-summary{grid-template-columns:1fr 70px}
+  .col-header>*:nth-child(n+3),.project-summary>*:nth-child(n+3){display:none}
+  select{display:none}.legend{display:none}
+}
 </style>
 </head>
 <body>
 
 <div class="loading-screen" id="loading-screen">
   <div class="spinner"></div>
-  <div class="loading-text" id="loading-text">Nalagam podatke...</div>
+  <div class="loading-text" id="loading-text">Nalagam...</div>
+</div>
+
+<div class="login-screen" id="login-screen">
+  <div class="login-card">
+    <div class="login-logo">2026 / 2027</div>
+    <div class="login-title">Terminski Plan Investicij</div>
+    <div class="login-sub">Prijavi se z Google računom za ogled in vnos podatkov.</div>
+    <div id="google-signin-btn"></div>
+    <div class="login-info">
+      <strong>Vodje projektov</strong> — po prijavi lahko urejate svoje projekte direktno v tej aplikaciji.<br><br>
+      <strong>Ostali</strong> — vidite vse projekte v načinu za ogled.
+    </div>
+  </div>
 </div>
 
 <div class="app-screen" id="app-screen">
@@ -169,19 +243,24 @@
         <div class="stat-item">Projekti: <span id="stat-projects">—</span></div>
         <div class="stat-item">Vodje: <span id="stat-managers">—</span></div>
         <span class="last-upd" id="last-upd"></span>
-        <button class="theme-toggle" id="btn-theme" onclick="toggleTheme()">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
-          Svetla tema
-        </button>
         <button class="btn-icon" id="btn-refresh" onclick="refreshData()">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
           Osveži
         </button>
-        <div class="cache-note" id="cache-note" style="display:none">
-          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
-          Sheets osvežuje na 5 min
+        <button class="theme-toggle" id="btn-theme" onclick="toggleTheme()">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+          Svetla
+        </button>
+        <div class="user-badge" id="user-badge" onclick="signOut()">
+          <div class="user-avatar-placeholder" id="user-avatar-placeholder">?</div>
+          <span id="user-name">Gost</span>
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
         </div>
       </div>
+    </div>
+    <div class="edit-banner" id="edit-banner">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+      Način urejanja: <strong id="edit-banner-name"></strong> — spremembe se shranijo direktno v Google Sheets
     </div>
     <div class="controls">
       <div class="search-wrap">
@@ -202,28 +281,102 @@
       </div>
     </div>
   </div>
-  <div id="stale-banner" style="display:none" class="stale-banner"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg> Sheets osvežuje podatke z zamudo do 5 minut. Klikni <strong style="margin:0 4px">Osveži</strong> čez trenutek za najnovejše podatke.</div>
-  <div class="main" id="main"></div>
+  <div class="main" id="main">
+    <div id="stale-banner" style="display:none" class="stale-banner">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+      Sheets osvežuje podatke z zamudo do 5 minut. Klikni <strong style="margin:0 4px">Osveži</strong> čez trenutek.
+    </div>
+    <div id="projects-container"></div>
+  </div>
 </div>
 
 <script>
-const SHEETS_URL='https://docs.google.com/spreadsheets/d/e/2PACX-1vStqgnm3YoCey_pyoKlOM3uONDPnHUF2NjGN_e_GJN9zMsMA-0bytFUJ7F48rhIQzhoRr4naZLfiRPE/pub?gid=104444804&single=true&output=csv';
-const STORAGE_DONE='tp_completed_v1';
-const MONTHS=['Jan','Feb','Mar','Apr','Maj','Jun','Jul','Avg','Sep','Okt','Nov','Dec'];
-let appData=[],completed={},allExp=false;
+// ── CONFIG ──────────────────────────────────────────────────
+const CLIENT_ID      = '893793703004-ne21fn5chlntln9vfh3ijnerqtkhu995.apps.googleusercontent.com';
+const SPREADSHEET_ID = '1qaboRwjd8lw1Dlo8rDlQtDQiaXF97nu0lsbM9H0-Pc0';
+const SHEETS_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vStqgnm3YoCey_pyoKlOM3uONDPnHUF2NjGN_e_GJN9zMsMA-0bytFUJ7F48rhIQzhoRr4naZLfiRPE/pub?gid=104444804&single=true&output=csv';
+const MANAGER_SHEETS = ['JANJA','KARMEN','TATJANA','DENIS','ALENKA','MAJA','PETAR','ANA'];
+const STORAGE_DONE   = 'tp_completed_v1';
+const MONTHS_CSV     = ['Jan_26','Feb_26','Mar_26','Apr_26','Maj_26','Jun_26','Jul_26','Avg_26','Sep_26','Okt_26','Nov_26','Dec_26',
+                        'Jan_27','Feb_27','Mar_27','Apr_27','Maj_27','Jun_27','Jul_27','Avg_27','Sep_27','Okt_27','Nov_27','Dec_27'];
+const MONTHS_LBL     = ['Jan','Feb','Mar','Apr','Maj','Jun','Jul','Avg','Sep','Okt','Nov','Dec',
+                        'Jan','Feb','Mar','Apr','Maj','Jun','Jul','Avg','Sep','Okt','Nov','Dec'];
 
+// ── STATE ───────────────────────────────────────────────────
+let appData=[], completed={}, allExp=false;
+let currentUser=null, accessToken=null, userManager=null;
+let editingProject=null; // {midx, pidx, data copy}
+let activeSchedTool='P'; // current tool for schedule editing
+
+// ── GOOGLE IDENTITY SERVICES ────────────────────────────────
+function initGoogle() {
+  google.accounts.id.initialize({
+    client_id: CLIENT_ID,
+    callback: handleCredential,
+    auto_select: false,
+  });
+  google.accounts.id.renderButton(
+    document.getElementById('google-signin-btn'),
+    {theme:'outline', size:'large', text:'signin_with', locale:'sl'}
+  );
+}
+
+function handleCredential(response) {
+  // Decode JWT to get user info
+  const payload = JSON.parse(atob(response.credential.split('.')[1]));
+  currentUser = { name: payload.name, email: payload.email, picture: payload.picture };
+
+  // Check if user is a manager
+  const emailLower = payload.email.toLowerCase();
+  userManager = MANAGER_SHEETS.find(m => emailLower.includes(m.toLowerCase())) || null;
+
+  // Get OAuth token for Sheets API writes
+  const tokenClient = google.accounts.oauth2.initTokenClient({
+    client_id: CLIENT_ID,
+    scope: 'https://www.googleapis.com/auth/spreadsheets',
+    callback: (tokenResponse) => {
+      accessToken = tokenResponse.access_token;
+      showUserInfo();
+      loadData();
+    },
+  });
+  tokenClient.requestAccessToken({prompt: ''});
+}
+
+function showUserInfo() {
+  document.getElementById('user-name').textContent = currentUser.name.split(' ')[0];
+  const placeholder = document.getElementById('user-avatar-placeholder');
+  if (currentUser.picture) {
+    placeholder.outerHTML = `<img class="user-avatar" src="${currentUser.picture}" referrerpolicy="no-referrer" id="user-avatar-placeholder">`;
+  } else {
+    placeholder.textContent = currentUser.name[0];
+  }
+  if (userManager) {
+    document.getElementById('edit-banner').classList.add('active');
+    document.getElementById('edit-banner-name').textContent = userManager;
+  }
+}
+
+function signOut() {
+  if (!confirm('Odjava?')) return;
+  google.accounts.id.disableAutoSelect();
+  currentUser=null; accessToken=null; userManager=null;
+  document.getElementById('app-screen').style.display='none';
+  document.getElementById('login-screen').style.display='flex';
+  document.getElementById('edit-banner').classList.remove('active');
+}
+
+// ── DATA LOADING ─────────────────────────────────────────────
 function loadCompleted(){try{completed=JSON.parse(localStorage.getItem(STORAGE_DONE)||'{}');}catch(e){completed={};}}
 function saveCompleted(){localStorage.setItem(STORAGE_DONE,JSON.stringify(completed));}
 function pkey(v,n,nm){return v+'||'+n+'||'+nm;}
-
-window.addEventListener('DOMContentLoaded',()=>{loadCompleted();applyStoredTheme();loadData();});
+function isCompleted(p){return completed[pkey(p.vodja,p.nrp,p.name)]||p.koncana_sheets;}
 
 async function fetchWithProxy(url){
   const base=url+'&nocache='+Date.now();
   const proxies=[
     'https://api.allorigins.win/raw?url='+encodeURIComponent(base),
     'https://corsproxy.io/?'+encodeURIComponent(base),
-    'https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(base),
   ];
   let lastErr;
   for(const p of proxies){
@@ -232,40 +385,36 @@ async function fetchWithProxy(url){
       if(r.ok)return r;
     }catch(e){lastErr=e;}
   }
-  throw lastErr||new Error('Proxy strežniki so nedosegljivi');
+  throw lastErr||new Error('Proxy nedosegljiv');
 }
 
 async function loadData(){
   document.getElementById('loading-screen').style.display='flex';
   document.getElementById('app-screen').style.display='none';
+  document.getElementById('loading-text').textContent='Nalagam podatke...';
   try{
-    const r=await fetchWithProxy(SHEETS_URL);
+    const r=await fetchWithProxy(SHEETS_CSV_URL);
     appData=buildData(parseCSV(await r.text()));
     showApp();
   }catch(e){
-    document.getElementById('loading-text').textContent='Napaka: '+e.message+'. Preverite internetno povezavo.';
+    document.getElementById('loading-text').textContent='Napaka: '+e.message;
   }
 }
 
-let lastRefreshCount = 0;
 async function refreshData(){
-  const btn=document.getElementById('btn-refresh');btn.classList.add('spinning');
+  const btn=document.getElementById('btn-refresh');
+  btn.classList.add('spinning');
   document.getElementById('stale-banner').style.display='none';
   try{
-    const r=await fetchWithProxy(SHEETS_URL);
-    const text=await r.text();
-    appData=buildData(parseCSV(text));
-    const newCount=appData.reduce((s,m)=>s+m.projects.length,0);
+    const r=await fetchWithProxy(SHEETS_CSV_URL);
+    appData=buildData(parseCSV(await r.text()));
     renderManagers(document.getElementById('search').value,document.getElementById('filter-mgr').value,document.getElementById('filter-status').value);
     updateStats();setTime();
-    // Show cache note after refresh
-    document.getElementById('cache-note').style.display='flex';
-    setTimeout(()=>document.getElementById('cache-note').style.display='none',4000);
-    lastRefreshCount=newCount;
   }catch(e){alert('Napaka: '+e.message);}
   btn.classList.remove('spinning');
 }
 
+// ── CSV PARSING ──────────────────────────────────────────────
 function parseCSV(text){
   return text.split('\n').map(line=>{
     const r=[];let cur='',inQ=false;
@@ -281,18 +430,16 @@ function parseCSV(text){
 function buildData(rows){
   if(rows.length<2)return[];
   const hdrs={};
-  rows[0].forEach((h,i)=>{ hdrs[h.trim().toLowerCase()]=i; });
+  rows[0].forEach((h,i)=>{hdrs[h.trim().toLowerCase()]=i;});
   function col(r,name){return ((r[hdrs[name.toLowerCase()]])||'').trim();}
-  const schedCols=['jan_26','feb_26','mar_26','apr_26','maj_26','jun_26','jul_26','avg_26','sep_26','okt_26','nov_26','dec_26',
-                   'jan_27','feb_27','mar_27','apr_27','maj_27','jun_27','jul_27','avg_27','sep_27','okt_27','nov_27','dec_27'];
-  const schedIdx=schedCols.map(m=>hdrs[m]??-1);
+  const schedIdx=MONTHS_CSV.map(m=>hdrs[m.toLowerCase()]??-1);
   const mgrs={},order=[];
   for(let i=1;i<rows.length;i++){
     const r=rows[i];
     const vodja=col(r,'vodja'),name=col(r,'investicija');
     if(!name)continue;
     if(!mgrs[vodja]){mgrs[vodja]={name:vodja,projects:[]};order.push(vodja);}
-    const sched=schedIdx.map(idx=>idx>=0?(r[idx]||'').trim()||null:null);
+    // Also store row index for API writes
     mgrs[vodja].projects.push({
       vodja,nrp:col(r,'nrp'),name,opomba:col(r,'opomba'),
       diip_ip:col(r,'diip_ip').toUpperCase()==='DA',
@@ -314,59 +461,204 @@ function buildData(rows){
       bancna_garancija:col(r,'veljavnost_bancne_garancije'),
       datum_otvoritve:col(r,'datum_otvoritve'),
       koncana_sheets:col(r,'koncana').toUpperCase()==='DA',
-      schedule:sched
+      schedule:schedIdx.map(idx=>idx>=0?(r[idx]||'').trim()||null:null),
+      _csvRowIndex: i // 1-based, row 1 = header
     });
   }
   return order.map(n=>mgrs[n]);
 }
 
-function showApp(){
-  document.getElementById('loading-screen').style.display='none';
-  document.getElementById('app-screen').style.display='block';
-  const sel=document.getElementById('filter-mgr');
-  sel.innerHTML='<option value="">Vsi vodje</option>';
-  appData.forEach(m=>{const o=document.createElement('option');o.value=m.name;o.textContent=m.name;sel.appendChild(o);});
-  renderManagers('','','');updateStats();setTime();
-  document.getElementById('search').addEventListener('input',function(){renderManagers(this.value,document.getElementById('filter-mgr').value,document.getElementById('filter-status').value);});
-  document.getElementById('filter-mgr').addEventListener('change',function(){renderManagers(document.getElementById('search').value,this.value,document.getElementById('filter-status').value);});
-  document.getElementById('filter-status').addEventListener('change',function(){renderManagers(document.getElementById('search').value,document.getElementById('filter-mgr').value,this.value);});
+// ── GOOGLE SHEETS API WRITE ──────────────────────────────────
+// Find the actual sheet row for a project in the manager's tab
+async function findSheetRow(managerName, nrp, projectName) {
+  if (!accessToken) return null;
+  try {
+    const url = `https://sheets.googleapis.com/v4/spreadsheets/${SPREADSHEET_ID}/values/${encodeURIComponent(managerName)}!A:C`;
+    const r = await fetch(url, {headers:{Authorization:'Bearer '+accessToken}});
+    if (!r.ok) return null;
+    const data = await r.json();
+    const rows = data.values || [];
+    for (let i = 1; i < rows.length; i++) {
+      if ((rows[i][1]||'').trim() === nrp.trim() && (rows[i][2]||'').trim() === projectName.trim()) {
+        return i + 1; // 1-based sheet row
+      }
+    }
+    return null;
+  } catch(e) { return null; }
 }
 
-function setTime(){const n=new Date();document.getElementById('last-upd').textContent='Osveženo: '+n.getHours().toString().padStart(2,'0')+':'+n.getMinutes().toString().padStart(2,'0');}
-function updateStats(){document.getElementById('stat-projects').textContent=appData.reduce((s,m)=>s+m.projects.length,0);document.getElementById('stat-managers').textContent=appData.length;}
+async function writeToSheets(managerName, sheetRow, colName, value) {
+  if (!accessToken) return false;
+  // Find column index from header
+  try {
+    const headerUrl = `https://sheets.googleapis.com/v4/spreadsheets/${SPREADSHEET_ID}/values/${encodeURIComponent(managerName)}!1:1`;
+    const hr = await fetch(headerUrl, {headers:{Authorization:'Bearer '+accessToken}});
+    if (!hr.ok) return false;
+    const hdata = await hr.json();
+    const headers = (hdata.values||[[]])[0];
+    const colIdx = headers.findIndex(h=>(h||'').trim().toLowerCase()===colName.toLowerCase());
+    if (colIdx < 0) return false;
 
+    const colLetter = colIndexToLetter(colIdx);
+    const range = `${managerName}!${colLetter}${sheetRow}`;
+    const writeUrl = `https://sheets.googleapis.com/v4/spreadsheets/${SPREADSHEET_ID}/values/${encodeURIComponent(range)}?valueInputOption=USER_ENTERED`;
+    const wr = await fetch(writeUrl, {
+      method: 'PUT',
+      headers: {Authorization:'Bearer '+accessToken, 'Content-Type':'application/json'},
+      body: JSON.stringify({values:[[value]]})
+    });
+    return wr.ok;
+  } catch(e) { return false; }
+}
+
+async function writeBatchToSheets(managerName, sheetRow, updates) {
+  // updates = [{colName, value}, ...]
+  if (!accessToken || !updates.length) return false;
+  try {
+    const headerUrl = `https://sheets.googleapis.com/v4/spreadsheets/${SPREADSHEET_ID}/values/${encodeURIComponent(managerName)}!1:1`;
+    const hr = await fetch(headerUrl, {headers:{Authorization:'Bearer '+accessToken}});
+    if (!hr.ok) return false;
+    const hdata = await hr.json();
+    const headers = (hdata.values||[[]])[0];
+
+    const data = updates.map(({colName, value}) => {
+      const colIdx = headers.findIndex(h=>(h||'').trim().toLowerCase()===colName.toLowerCase());
+      if (colIdx < 0) return null;
+      return {range:`${managerName}!${colIndexToLetter(colIdx)}${sheetRow}`, values:[[value]]};
+    }).filter(Boolean);
+
+    if (!data.length) return false;
+    const writeUrl = `https://sheets.googleapis.com/v4/spreadsheets/${SPREADSHEET_ID}/values:batchUpdate`;
+    const wr = await fetch(writeUrl, {
+      method: 'POST',
+      headers: {Authorization:'Bearer '+accessToken, 'Content-Type':'application/json'},
+      body: JSON.stringify({valueInputOption:'USER_ENTERED', data})
+    });
+    return wr.ok;
+  } catch(e) { return false; }
+}
+
+function colIndexToLetter(idx) {
+  let letter = '';
+  idx++;
+  while (idx > 0) {
+    const rem = (idx - 1) % 26;
+    letter = String.fromCharCode(65 + rem) + letter;
+    idx = Math.floor((idx - 1) / 26);
+  }
+  return letter;
+}
+
+// ── HELPERS ─────────────────────────────────────────────────
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 function fmtEur(v){const n=parseInt(String(v).replace(/\D/g,''));return n?new Intl.NumberFormat('sl-SI').format(n)+' €':'—';}
 function hl(t,q){if(!q)return esc(t);return esc(t).replace(new RegExp('('+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi'),'<mark>$1</mark>');}
-function df(label,val,cls=''){return `<div class="dfield"><div class="dlabel">${label}</div><div class="dval ${val?cls:'empty'}">${val?esc(val):'—'}</div></div>`;}
-function dfjn(label,val){
-  const v=val||'';
-  const cls=v.toUpperCase()==='DA'?' jn-da':v.toUpperCase()==='NE'?' jn-ne':'';
-  return `<div class="dfield"><div class="dlabel">${label}</div><div class="dval${cls||' empty'}">${v?esc(v):'—'}</div></div>`;
+
+function canEdit(vodja) {
+  return userManager && userManager === vodja;
 }
 
-function isCompleted(p){return completed[pkey(p.vodja,p.nrp,p.name)]||p.koncana_sheets;}
+// ── RENDER HELPERS ───────────────────────────────────────────
+function dv(id, label, val, cls='') {
+  const empty = !val;
+  return `<div class="dfield">
+    <div class="dlabel">${label}</div>
+    <div class="dval ${empty?'empty':cls}" id="${id}-view">${val?esc(val):'—'}</div>
+  </div>`;
+}
 
+function dvEdit(id, label, val, colName, type='text', cls='') {
+  const empty = !val;
+  return `<div class="dfield">
+    <div class="dlabel">${label}</div>
+    <div class="dval ${empty?'empty':cls}" id="${id}-view">${val?esc(val):'—'}</div>
+    <input class="edit-input" id="${id}-input" type="${type}" value="${esc(val||'')}" data-col="${colName}" style="display:none" placeholder="${label}">
+  </div>`;
+}
+
+function dvEditSelect(id, label, val, colName, options) {
+  const empty = !val;
+  const opts = options.map(o=>`<option value="${o}" ${val===o?'selected':''}>${o}</option>`).join('');
+  return `<div class="dfield">
+    <div class="dlabel">${label}</div>
+    <div class="dval ${empty?'empty':''}" id="${id}-view">${val?esc(val):'—'}</div>
+    <select class="edit-select" id="${id}-input" data-col="${colName}" style="display:none">
+      <option value="">— prazno —</option>${opts}
+    </select>
+  </div>`;
+}
+
+function dvJN(id, label, val, colName) {
+  const cls = val==='DA'?' jn-da':val==='NE'?' jn-ne':'';
+  const empty = !val;
+  return `<div class="dfield">
+    <div class="dlabel">${label}</div>
+    <div class="dval${cls||' empty'}" id="${id}-view">${val?esc(val):'—'}</div>
+    <select class="edit-select" id="${id}-input" data-col="${colName}" style="display:none">
+      <option value="">— prazno —</option>
+      <option value="DA" ${val==='DA'?'selected':''}>DA</option>
+      <option value="NE" ${val==='NE'?'selected':''}>NE</option>
+    </select>
+  </div>`;
+}
+
+// ── SCHEDULE BAR (compact, read-only) ───────────────────────
 function schedBar(s){
   const s26=s.slice(0,12),s27=s.slice(12,24);
-  return `<div class="sched-wrap"><div class="sched-yr"><div class="sched-yr-lbl">2026</div><div class="sched-months">${s26.map(c=>`<div class="mc ${c||''}"></div>`).join('')}</div></div><div class="sched-div"></div><div class="sched-yr"><div class="sched-yr-lbl">2027</div><div class="sched-months">${s27.map(c=>`<div class="mc ${c||''}"></div>`).join('')}</div></div></div>`;
-}
-function schedFull(s){
-  const s26=s.slice(0,12),s27=s.slice(12,24);
-  return `<div class="fsched"><div class="fsched-title">Terminski plan</div><div class="fsched-row"><div class="fsched-yr">2026</div><div class="fsched-months">${s26.map((c,i)=>`<div class="fm"><div class="fm-bar ${c||''}"></div><div class="fm-lbl">${MONTHS[i]}</div></div>`).join('')}</div></div><div class="fsched-row"><div class="fsched-yr">2027</div><div class="fsched-months">${s27.map((c,i)=>`<div class="fm"><div class="fm-bar ${c||''}"></div><div class="fm-lbl">${MONTHS[i]}</div></div>`).join('')}</div></div></div>`;
+  return `<div class="sched-wrap">
+    <div class="sched-yr"><div class="sched-yr-lbl">2026</div><div class="sched-months">${s26.map(c=>`<div class="mc ${c||''}"></div>`).join('')}</div></div>
+    <div class="sched-div"></div>
+    <div class="sched-yr"><div class="sched-yr-lbl">2027</div><div class="sched-months">${s27.map(c=>`<div class="mc ${c||''}"></div>`).join('')}</div></div>
+  </div>`;
 }
 
-function renderProject(p,pidx,midx,q){
-  const done=isCompleted(p);
-  const key=pkey(p.vodja,p.nrp,p.name);
-  const hasPogodba=p.vrednost_pogodbe||p.podpis_pogodbe||p.datum_konca||p.uvedba_v_delo||p.bancna_garancija||p.datum_otvoritve;
-  const badges=[
+// ── SCHEDULE FULL (with optional edit) ──────────────────────
+function schedFull(p, midx, pidx, editable) {
+  const s=p.schedule;
+  const s26=s.slice(0,12), s27=s.slice(12,24);
+  const editAttr = editable ? 'editable' : '';
+  const clickFn = editable ? `onclick="toggleMonth(${midx},${pidx},this)"` : '';
+
+  function bar(c,i,yr) {
+    const val = c||'';
+    const label = val ? `<span style="font-size:8px;font-weight:700">${val}</span>` : '';
+    return `<div class="fm">
+      <div class="fm-bar ${val} ${editAttr}" data-midx="${midx}" data-pidx="${pidx}" data-month="${yr===26?i:i+12}" ${clickFn} title="${MONTHS_LBL[yr===26?i:i+12]} 20${yr}">${label}</div>
+      <div class="fm-lbl">${MONTHS_LBL[yr===26?i:i+12]}</div>
+    </div>`;
+  }
+
+  const toolSelector = editable ? `
+    <div class="sched-legend">
+      <span style="font-size:10px;color:var(--text-muted);margin-right:4px">Orodje:</span>
+      <div class="sched-legend-item active" id="tool-P-${midx}-${pidx}" onclick="setTool('P',${midx},${pidx})"><div class="sched-legend-dot" style="background:var(--yellow)"></div>Priprava</div>
+      <div class="sched-legend-item" id="tool-J-${midx}-${pidx}" onclick="setTool('J',${midx},${pidx})"><div class="sched-legend-dot" style="background:var(--red)"></div>JN</div>
+      <div class="sched-legend-item" id="tool-G-${midx}-${pidx}" onclick="setTool('G',${midx},${pidx})"><div class="sched-legend-dot" style="background:var(--green)"></div>Gradnja</div>
+      <div class="sched-legend-item" id="tool-X-${midx}-${pidx}" onclick="setTool('X',${midx},${pidx})"><div class="sched-legend-dot" style="background:rgba(255,255,255,0.1);border:1px solid var(--border)"></div>Pobriši</div>
+    </div>` : '';
+
+  return `<div class="fsched">
+    <div class="fsched-title">Terminski plan ${editable?'<span style="font-size:9px;color:var(--accent);font-weight:400">— klikni mesec za urejanje</span>':''}</div>
+    <div class="fsched-row"><div class="fsched-yr">2026</div><div class="fsched-months">${s26.map((c,i)=>bar(c,i,26)).join('')}</div></div>
+    <div class="fsched-row"><div class="fsched-yr">2027</div><div class="fsched-months">${s27.map((c,i)=>bar(c,i,27)).join('')}</div></div>
+    ${toolSelector}
+  </div>`;
+}
+
+// ── PROJECT ROW ──────────────────────────────────────────────
+function renderProject(p, pidx, midx, q) {
+  const done = isCompleted(p);
+  const key  = pkey(p.vodja,p.nrp,p.name);
+  const editable = canEdit(p.vodja);
+  const badges = [
     p.diip_ip?'<span class="badge b-diip">DIIP/IP</span>':'',
     p.rvk?'<span class="badge b-rvk">RVK</span>':'',
     p.telekom?'<span class="badge b-tel">TEL</span>':'',
     p.elektro?'<span class="badge b-ele">ELE</span>':'',
     done?'<span class="badge b-done">✓ Končana</span>':'',
   ].filter(Boolean).join('');
+
+  const pid = `p-${midx}-${pidx}`;
 
   return `<div class="project-row${done?' completed':''}" id="pr-${midx}-${pidx}">
     <div class="project-summary" onclick="toggleProject(${midx},${pidx})">
@@ -379,12 +671,14 @@ function renderProject(p,pidx,midx,q){
       <div class="money${p.leto2027?' val':''}">${fmtEur(p.leto2027)}</div>
       <div>${schedBar(p.schedule)}</div>
     </div>
-    <div class="project-detail">
+    <div class="project-detail" id="detail-${midx}-${pidx}">
+
+      <!-- SPLOŠNO -->
       <div class="dsec">
         <div class="dsec-title">Splošni podatki</div>
-        <div class="dgrid">
-          ${df('NRP',p.nrp)}
-          ${df('Opomba',p.opomba)}
+        <div class="dgrid" id="${pid}-osnova">
+          ${dv(pid+'-nrp','NRP',p.nrp)}
+          ${dv(pid+'-opomba','Opomba',p.opomba)}
         </div>
         <div class="checkbox-row">
           <div class="chk"><span class="${p.diip_ip?'on':'off'}">${p.diip_ip?'✓':'○'}</span> DIIP/IP</div>
@@ -393,57 +687,221 @@ function renderProject(p,pidx,midx,q){
           <div class="chk"><span class="${p.elektro?'on':'off'}">${p.elektro?'✓':'○'}</span> Elektro</div>
         </div>
       </div>
+
+      <!-- JN -->
       <div class="dsec dsec-jn">
         <div class="dsec-title">Javno naročilo</div>
-        <div class="dgrid">
-          ${df('Datum objave na PJN',p.jn_objava)}
-          ${df('Vprašanja',p.jn_vprasanja)}
-          ${df('Odpiranje ponudb',p.jn_odpiranje)}
-          ${dfjn('Odločitev',p.jn_odlocitev)}
-          ${df('Pravnomočnost odločitve',p.jn_pravnomocnost)}
+        <div class="dgrid" id="${pid}-jn">
+          ${editable?dvEdit(pid+'-jn-objava','Datum objave na PJN',p.jn_objava,'JN_Datum_objave_PJN'):dv(pid+'-jn-objava','Datum objave na PJN',p.jn_objava)}
+          ${editable?dvEdit(pid+'-jn-vprasanja','Vprašanja (datum)',p.jn_vprasanja,'JN_Vprasanja'):dv(pid+'-jn-vprasanja','Vprašanja',p.jn_vprasanja)}
+          ${editable?dvEdit(pid+'-jn-odpiranje','Odpiranje ponudb',p.jn_odpiranje,'JN_Odpiranje_ponudb'):dv(pid+'-jn-odpiranje','Odpiranje ponudb',p.jn_odpiranje)}
+          ${editable?dvJN(pid+'-jn-odlocitev','Odločitev',p.jn_odlocitev,'JN_Odlocitev'):dv(pid+'-jn-odlocitev','Odločitev',p.jn_odlocitev, p.jn_odlocitev==='DA'?' jn-da':p.jn_odlocitev==='NE'?' jn-ne':'')}
+          ${editable?dvEdit(pid+'-jn-pravnomocnost','Pravnomočnost odločitve',p.jn_pravnomocnost,'JN_Pravnomocnost'):dv(pid+'-jn-pravnomocnost','Pravnomočnost odločitve',p.jn_pravnomocnost)}
         </div>
       </div>
+
+      <!-- POGODBA -->
       <div class="dsec">
         <div class="dsec-title">Pogodbeni podatki</div>
-        <div class="dgrid">
-          ${df('Vrednost pogodbe',p.vrednost_pogodbe?fmtEur(p.vrednost_pogodbe):'',' mval')}
-          ${df('Podpis pogodbe',p.podpis_pogodbe)}
-          ${df('Uvedba v delo',p.uvedba_v_delo)}
-          ${df('Datum konca',p.datum_konca)}
-          ${df('Veljavnost bančne garancije',p.bancna_garancija)}
-          ${df('Datum otvoritve',p.datum_otvoritve)}
+        <div class="dgrid" id="${pid}-pogodba">
+          ${editable?dvEdit(pid+'-vrednost','Vrednost pogodbe (€)',p.vrednost_pogodbe,'Vrednost_pogodbe','text','mval'):dv(pid+'-vrednost','Vrednost pogodbe',p.vrednost_pogodbe?fmtEur(p.vrednost_pogodbe):'',' mval')}
+          ${editable?dvEdit(pid+'-podpis','Podpis pogodbe',p.podpis_pogodbe,'Podpis_pogodbe'):dv(pid+'-podpis','Podpis pogodbe',p.podpis_pogodbe)}
+          ${editable?dvEdit(pid+'-uvedba','Uvedba v delo',p.uvedba_v_delo,'Uvedba_v_delo'):dv(pid+'-uvedba','Uvedba v delo',p.uvedba_v_delo)}
+          ${editable?dvEdit(pid+'-konca','Datum konca',p.datum_konca,'Datum_konca'):dv(pid+'-konca','Datum konca',p.datum_konca)}
+          ${editable?dvEdit(pid+'-garancija','Veljavnost bančne garancije',p.bancna_garancija,'Veljavnost_bancne_garancije'):dv(pid+'-garancija','Veljavnost bančne garancije',p.bancna_garancija)}
+          ${editable?dvEdit(pid+'-otvoritev','Datum otvoritve',p.datum_otvoritve,'Datum_otvoritve'):dv(pid+'-otvoritev','Datum otvoritve',p.datum_otvoritve)}
         </div>
       </div>
-      ${schedFull(p.schedule)}
-      <button class="btn-koncana ${done?'active':'inactive'}" onclick="toggleCompleted('${esc(key)}',${midx},${pidx})">
-        ${done
-          ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Označena kot končana — klikni za razveljavitev'
-          : '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Označi kot končano'}
-      </button>
+
+      <!-- TERMINSKI PLAN -->
+      <div id="${pid}-sched-container">
+        ${schedFull(p, midx, pidx, editable)}
+      </div>
+
+      <!-- AKCIJE -->
+      <div class="detail-actions">
+        ${editable ? `
+          <button class="btn-edit" id="${pid}-edit-btn" onclick="startEdit(${midx},${pidx})">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+            Uredi podatke
+          </button>
+          <button class="btn-save" id="${pid}-save-btn" onclick="saveEdit(${midx},${pidx})" style="display:none" disabled>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+            Shrani
+          </button>
+          <button class="btn-cancel" id="${pid}-cancel-btn" onclick="cancelEdit(${midx},${pidx})" style="display:none">Prekliči</button>
+          <div class="save-status" id="${pid}-save-status"></div>
+        ` : `<div class="no-edit-note">Samo vodja projekta lahko ureja te podatke.</div>`}
+        <button class="btn-koncana ${isCompleted(p)?'active':'inactive'}" onclick="toggleCompleted('${esc(key)}',${midx},${pidx})">
+          ${isCompleted(p)
+            ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Označena končana'
+            : '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Označi kot končano'}
+        </button>
+      </div>
+
     </div>
   </div>`;
 }
 
-function toggleCompleted(key,midx,pidx){
-  if(completed[key])delete completed[key];
-  else completed[key]=true;
-  saveCompleted();
-  // Re-render just this project
-  const p=appData[midx].projects[pidx];
-  const el=document.getElementById('pr-'+midx+'-'+pidx);
-  if(!el)return;
-  const wasOpen=el.classList.contains('open');
-  el.outerHTML=renderProject(p,pidx,midx,'');
-  const newEl=document.getElementById('pr-'+midx+'-'+pidx);
-  if(wasOpen&&newEl){newEl.classList.add('open');}
+// ── EDIT FUNCTIONS ───────────────────────────────────────────
+function startEdit(midx, pidx) {
+  const pid = `p-${midx}-${pidx}`;
+  // Show inputs, hide views
+  document.querySelectorAll(`#detail-${midx}-${pidx} .edit-input, #detail-${midx}-${pidx} .edit-select`).forEach(el=>{
+    el.style.display='block';
+  });
+  document.querySelectorAll(`#detail-${midx}-${pidx} [id$="-view"]`).forEach(el=>{
+    el.style.display='none';
+  });
+  document.getElementById(pid+'-edit-btn').style.display='none';
+  document.getElementById(pid+'-save-btn').style.display='flex';
+  document.getElementById(pid+'-save-btn').disabled=false;
+  document.getElementById(pid+'-cancel-btn').style.display='block';
 }
+
+function cancelEdit(midx, pidx) {
+  const pid = `p-${midx}-${pidx}`;
+  document.querySelectorAll(`#detail-${midx}-${pidx} .edit-input, #detail-${midx}-${pidx} .edit-select`).forEach(el=>{
+    el.style.display='none';
+  });
+  document.querySelectorAll(`#detail-${midx}-${pidx} [id$="-view"]`).forEach(el=>{
+    el.style.display='';
+  });
+  document.getElementById(pid+'-edit-btn').style.display='';
+  document.getElementById(pid+'-save-btn').style.display='none';
+  document.getElementById(pid+'-cancel-btn').style.display='none';
+  document.getElementById(pid+'-save-status').textContent='';
+}
+
+async function saveEdit(midx, pidx) {
+  const pid = `p-${midx}-${pidx}`;
+  const p = appData[midx].projects[pidx];
+  const statusEl = document.getElementById(pid+'-save-status');
+  const saveBtn  = document.getElementById(pid+'-save-btn');
+
+  // Collect all changed inputs
+  const inputs = document.querySelectorAll(`#detail-${midx}-${pidx} .edit-input[data-col], #detail-${midx}-${pidx} .edit-select[data-col]`);
+  const updates = [];
+  inputs.forEach(inp=>{
+    const colName = inp.getAttribute('data-col');
+    const value = inp.value.trim();
+    updates.push({colName, value});
+  });
+
+  saveBtn.disabled=true;
+  statusEl.className='save-status saving';
+  statusEl.textContent='⏳ Shranjujem...';
+
+  // Find sheet row
+  const sheetRow = await findSheetRow(p.vodja, p.nrp, p.name);
+  if (!sheetRow) {
+    statusEl.className='save-status error';
+    statusEl.textContent='❌ Projekta ni bilo mogoče najti v Sheets';
+    saveBtn.disabled=false;
+    return;
+  }
+
+  const ok = await writeBatchToSheets(p.vodja, sheetRow, updates);
+  if (ok) {
+    statusEl.className='save-status saved';
+    statusEl.textContent='✓ Shranjeno v Sheets';
+    // Update local data
+    updates.forEach(({colName, value})=>{
+      const map = {
+        'JN_Datum_objave_PJN':'jn_objava','JN_Vprasanja':'jn_vprasanja',
+        'JN_Odpiranje_ponudb':'jn_odpiranje','JN_Odlocitev':'jn_odlocitev',
+        'JN_Pravnomocnost':'jn_pravnomocnost','Vrednost_pogodbe':'vrednost_pogodbe',
+        'Podpis_pogodbe':'podpis_pogodbe','Uvedba_v_delo':'uvedba_v_delo',
+        'Datum_konca':'datum_konca','Veljavnost_bancne_garancije':'bancna_garancija',
+        'Datum_otvoritve':'datum_otvoritve'
+      };
+      if (map[colName]) p[map[colName]] = value;
+    });
+    // Update view fields
+    updates.forEach(({colName, value})=>{
+      const map = {
+        'JN_Datum_objave_PJN':pid+'-jn-objava','JN_Vprasanja':pid+'-jn-vprasanja',
+        'JN_Odpiranje_ponudb':pid+'-jn-odpiranje','JN_Odlocitev':pid+'-jn-odlocitev',
+        'JN_Pravnomocnost':pid+'-jn-pravnomocnost','Vrednost_pogodbe':pid+'-vrednost',
+        'Podpis_pogodbe':pid+'-podpis','Uvedba_v_delo':pid+'-uvedba',
+        'Datum_konca':pid+'-konca','Veljavnost_bancne_garancije':pid+'-garancija',
+        'Datum_otvoritve':pid+'-otvoritev'
+      };
+      const viewId = map[colName];
+      if (viewId) {
+        const viewEl = document.getElementById(viewId+'-view');
+        if (viewEl) {
+          if (value) { viewEl.textContent=value; viewEl.classList.remove('empty'); }
+          else { viewEl.textContent='—'; viewEl.classList.add('empty'); }
+        }
+      }
+    });
+    cancelEdit(midx, pidx);
+    setTimeout(()=>{statusEl.textContent='';},3000);
+  } else {
+    statusEl.className='save-status error';
+    statusEl.textContent='❌ Napaka pri shranjevanju';
+    saveBtn.disabled=false;
+  }
+}
+
+// ── SCHEDULE CLICK EDITING ───────────────────────────────────
+const projectTools = {}; // {midx-pidx: 'P'|'J'|'G'|'X'}
+
+function setTool(tool, midx, pidx) {
+  projectTools[`${midx}-${pidx}`] = tool;
+  ['P','J','G','X'].forEach(t=>{
+    const el = document.getElementById(`tool-${t}-${midx}-${pidx}`);
+    if (el) el.classList.toggle('active', t===tool);
+  });
+}
+
+async function toggleMonth(midx, pidx, barEl) {
+  const p = appData[midx].projects[pidx];
+  if (!canEdit(p.vodja)) return;
+
+  const monthIdx = parseInt(barEl.getAttribute('data-month'));
+  const tool = projectTools[`${midx}-${pidx}`] || 'P';
+  const currentVal = p.schedule[monthIdx];
+  const newVal = (tool==='X') ? null : (currentVal===tool ? null : tool);
+
+  // Optimistic update
+  p.schedule[monthIdx] = newVal;
+  barEl.className = `fm-bar editable ${newVal||''}`;
+  barEl.innerHTML = newVal ? `<span style="font-size:8px;font-weight:700">${newVal}</span>` : '';
+
+  // Write to Sheets
+  const colName = MONTHS_CSV[monthIdx];
+  const sheetRow = await findSheetRow(p.vodja, p.nrp, p.name);
+  if (sheetRow) {
+    await writeToSheets(p.vodja, sheetRow, colName, newVal||'');
+  }
+}
+
+// ── APP INIT ─────────────────────────────────────────────────
+function showApp() {
+  document.getElementById('loading-screen').style.display='none';
+  document.getElementById('app-screen').style.display='block';
+  const sel=document.getElementById('filter-mgr');
+  sel.innerHTML='<option value="">Vsi vodje</option>';
+  appData.forEach(m=>{const o=document.createElement('option');o.value=m.name;o.textContent=m.name;sel.appendChild(o);});
+  renderManagers('','','');updateStats();setTime();
+  setTimeout(()=>document.getElementById('stale-banner').style.display='flex',500);
+  setTimeout(()=>document.getElementById('stale-banner').style.display='none',8000);
+  document.getElementById('search').addEventListener('input',function(){renderManagers(this.value,document.getElementById('filter-mgr').value,document.getElementById('filter-status').value);});
+  document.getElementById('filter-mgr').addEventListener('change',function(){renderManagers(document.getElementById('search').value,this.value,document.getElementById('filter-status').value);});
+  document.getElementById('filter-status').addEventListener('change',function(){renderManagers(document.getElementById('search').value,document.getElementById('filter-mgr').value,this.value);});
+}
+
+function setTime(){const n=new Date();document.getElementById('last-upd').textContent='Osveženo: '+n.getHours().toString().padStart(2,'0')+':'+n.getMinutes().toString().padStart(2,'0');}
+function updateStats(){document.getElementById('stat-projects').textContent=appData.reduce((s,m)=>s+m.projects.length,0);document.getElementById('stat-managers').textContent=appData.length;}
 
 function renderManagers(q,mgrF,statusF){
   const sq=(q||'').toLowerCase().trim();
   let html='',vis=0;
   appData.forEach((mgr,mi)=>{
     if(mgrF&&mgr.name!==mgrF)return;
-    let filtered=mgr.projects.filter(p=>{
+    const filtered=mgr.projects.filter(p=>{
       if(sq&&!p.name.toLowerCase().includes(sq)&&!p.nrp.toLowerCase().includes(sq)&&!p.opomba.toLowerCase().includes(sq))return false;
       if(statusF==='active'&&isCompleted(p))return false;
       if(statusF==='done'&&!isCompleted(p))return false;
@@ -464,24 +922,11 @@ function renderManagers(q,mgrF,statusF){
     </div>`;
     vis+=filtered.length;
   });
-  if(!html)html=`<div class="no-results"><div class="no-results-icon">🔍</div><div>Ni rezultatov</div></div>`;
-  document.getElementById('main').innerHTML=html;
+  if(!html)html=`<div class="no-results"><div style="font-size:40px;margin-bottom:12px">🔍</div><div>Ni rezultatov</div></div>`;
+  document.getElementById('projects-container').innerHTML=html;
   document.getElementById('stat-projects').textContent=vis;
 }
 
-function toggleTheme(){
-  const isLight=document.body.classList.toggle('light');
-  localStorage.setItem('tp_theme',isLight?'light':'dark');
-  const btn=document.getElementById('btn-theme');
-  if(isLight){
-    btn.innerHTML='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg> Temna tema';
-  } else {
-    btn.innerHTML='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg> Svetla tema';
-  }
-}
-function applyStoredTheme(){
-  if(localStorage.getItem('tp_theme')==='light'){toggleTheme();}
-}
 function toggleMgr(mi){const e=document.getElementById('mgr-'+mi);if(e)e.classList.toggle('expanded');}
 function toggleProject(mi,pi){const e=document.getElementById('pr-'+mi+'-'+pi);if(e)e.classList.toggle('open');}
 function toggleAll(){
@@ -489,6 +934,44 @@ function toggleAll(){
   document.querySelectorAll('.manager-group').forEach(e=>e.classList.toggle('expanded',allExp));
   document.querySelector('.btn-expand').textContent=allExp?'Strni vse':'Razširi vse';
 }
+function toggleCompleted(key,midx,pidx){
+  if(completed[key])delete completed[key];else completed[key]=true;
+  saveCompleted();
+  const p=appData[midx].projects[pidx];
+  const el=document.getElementById('pr-'+midx+'-'+pidx);
+  if(!el)return;
+  const wasOpen=el.classList.contains('open');
+  el.outerHTML=renderProject(p,pidx,midx,'');
+  const newEl=document.getElementById('pr-'+midx+'-'+pidx);
+  if(wasOpen&&newEl)newEl.classList.add('open');
+}
+
+// ── THEME ────────────────────────────────────────────────────
+function toggleTheme(){
+  const isLight=document.body.classList.toggle('light');
+  localStorage.setItem('tp_theme',isLight?'light':'dark');
+  document.getElementById('btn-theme').innerHTML=isLight
+    ?'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg> Temna'
+    :'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg> Svetla';
+}
+
+// ── BOOT ─────────────────────────────────────────────────────
+window.addEventListener('DOMContentLoaded', () => {
+  loadCompleted();
+  if(localStorage.getItem('tp_theme')==='light') toggleTheme();
+  // Show login after Google SDK loads
+  document.getElementById('loading-screen').style.display='none';
+  document.getElementById('login-screen').style.display='flex';
+});
+
+window.addEventListener('load', () => {
+  if (typeof google !== 'undefined' && google.accounts) {
+    initGoogle();
+  } else {
+    // Retry if SDK not yet loaded
+    setTimeout(()=>{ if(typeof google!=='undefined') initGoogle(); }, 1000);
+  }
+});
 </script>
 </body>
 </html>
